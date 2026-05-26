@@ -273,15 +273,15 @@ class BughopperV2Board(Board):
         self.quick_methods.update({"bootToEDL": QuickMethod(self, "bootToEDL")})
         self.quick_methods.update({"powerOff": QuickMethod(self, "powerOff")})
         self.quick_methods.update({"reset": QuickMethod(self, "reset")})
-        self.quick_methods.update(
-            {"forceUsbcHostMode": QuickMethod(self, "forceUsbcHostMode")}
-        )
+        self.quick_methods.update({"forceUsbcHostMode": QuickMethod(self, "forceUsbcHostMode")})
+        self.quick_methods.update({"forceUsbcDeviceMode": QuickMethod(self, "forceUsbcDeviceMode")})
 
         self.CMD_GPIO = 0x1
 
         self.EDL_BIT = 0x1
         self.POWER_DISABLE_BIT = 0x4
         self.VOL_DOWN_BIT = 0x8
+        self.VOL_UP_BIT = 0x10
 
     def _hid_set_bitmode(self, command, gpio_value, mask=0xF):
         self.usb_device.write(bytes([command, gpio_value, mask]))
